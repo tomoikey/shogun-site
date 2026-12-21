@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>棋譜を盤で再生 | 将軍</title>
+<meta name="description" content="将棋アプリ「将軍」から届いた棋譜を、盤で1手ずつ再生できます。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="将軍">
+<meta property="og:title" content="棋譜が届きました | 将軍">
+<meta property="og:description" content="開くと、盤で1手ずつ再生できます。アプリは要りません。">
+<link rel="stylesheet" href="kifu/kifu.css">
+</head>
+<body>
+<header class="top">
+  <span class="brand">将軍</span>
+  <span class="brand-sub">棋譜</span>
+</header>
+
+<main id="app">
+  <div id="notice" class="notice" role="alert" hidden>
+    <h1 id="notice-title"></h1>
+    <p id="notice-body"></p>
+  </div>
+
+  <div id="viewer" class="viewer" hidden>
+    <section class="stage" aria-label="盤">
+      <div id="band-top" class="band"></div>
+      <div class="board-wrap">
+        <div id="files" class="files" aria-hidden="true"></div>
+        <div class="board-row">
+          <div id="board" class="board" role="img"></div>
+          <div id="ranks" class="ranks" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div id="band-bottom" class="band"></div>
+    </section>
+
+    <section class="side">
+      <header class="info">
+        <h1 id="players" class="players"></h1>
+        <p id="meta" class="meta"></p>
+        <p id="result" class="result"></p>
+      </header>
+
+      <div class="controls" role="group" aria-label="再生">
+        <button type="button" id="first" class="ctl" aria-label="最初の局面へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5l-9 7 9 7z"/></svg></button>
+        <button type="button" id="prev" class="ctl" aria-label="1手戻す"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5l-9 7 9 7z"/></svg></button>
+        <output id="counter" class="counter"></output>
+        <button type="button" id="next" class="ctl" aria-label="1手進める"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l9 7-9 7z"/></svg></button>
+        <button type="button" id="last" class="ctl" aria-label="最後の局面へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l9 7-9 7z"/></svg></button>
+      </div>
+
+      <div class="listbar">
+        <h2 class="list-title">指し手</h2>
+        <button type="button" id="flip" class="flip" aria-pressed="false">盤を回す</button>
+      </div>
+      <ol id="list" class="list" aria-label="指し手の一覧"></ol>
+    </section>
+  </div>
+
+  <noscript><div class="notice"><h1>JavaScript が必要です</h1><p>棋譜を盤で再生するのに、JavaScript を使います。ブラウザの設定で JavaScript を有効にして、もう一度開いてください。</p></div></noscript>
+</main>
+
+<p id="live" class="sr-only" role="status" aria-live="polite"></p>
+
+<footer class="foot">
+  <p>これは将棋アプリ「将軍」の棋譜です。棋譜はこのリンクの中にだけあり、サーバーには送られません。</p>
+  <details>
+    <summary>素材の出典</summary>
+    <p>駒の字: Lishogi の駒セット「2Kanji_3D」(作者 Little-Mage、orangain、<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a>)。字を抜き出し、太さ・大きさ・色を変えて、木地に彫り直して使っています。駒の絵も CC BY-SA 3.0 です。元のデータ: <a href="https://github.com/WandererXII/lishogi">github.com/WandererXII/lishogi</a></p>
+    <p>ほかの駒の素材と、アプリに入れた素材の出典は、<a href="support.html">サポートの頁</a>にあります。</p>
+  </details>
+  <p><a href="support.html">サポート</a>・<a href="privacy.html">プライバシーポリシー</a></p>
+</footer>
+
+<script src="kifu/core.js"></script>
+<script src="kifu/view.js"></script>
+</body>
+</html>
