@@ -28,7 +28,7 @@
 
   <h2>よくある質問</h2>
   <h3>通信は要りますか</h3>
-  <p>要りません。将棋の AI を含め、すべての機能が端末の中で動くので、機内モードでも遊べます。通信するのは、新しい版があるかをアプリのストアに確かめるときだけです。</p>
+  <p>要りません。将棋の AI を含め、すべての機能が端末の中で動くので、機内モードでも遊べます。通信するのは、新しい版があるかをアプリのストアに確かめるときと、新しい問題 (詰将棋など) を受け取るときだけです。受け取れなくても、入っている問題を解けます。</p>
   <h3>棋譜はどこに保存されますか</h3>
   <p>端末の中だけです。アプリを削除すると棋譜も消えます。残したい棋譜は、棋譜の画面の共有から KIF や CSA の形で書き出せます。</p>
   <h3>インコが強すぎる・弱すぎる</h3>
@@ -53,13 +53,14 @@
     <li>効果音 (詰みの演出): <a href="https://sonniss.com/gameaudiogdc">Sonniss #GameAudioGDC</a> (344 Audio、Gibson and Ansell、SpillAudio、Double Trouble Audio、InspectorJ) と、<a href="https://taira-komori.net/">小森平「無料効果音で遊ぼう！」</a>の録音を切り出し・重ねて作っています。駒音は自作です。</li>
     <li>効果音 (囲い・戦法・手筋の演出の琴・尺八・三味線・太鼓など): <a href="https://github.com/sgossner/VCSL">Versilian Community Sample Library (VCSL)</a> (Versilian Studios、<a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0 1.0</a>) と、Fluid (R3) SoundFont (Copyright (c) 2000-2002, 2008 Frank Wen、<a href="https://opensource.org/license/mit">MIT License</a>) を加工して使っています。ライセンスの全文は、アプリの設定の「素材の出典」にあります。</li>
     <li>掛け声 (囲い・戦法の演出の「いよー」「ハッ」): <a href="https://kodomosize.net/?p=2447">コドモサイズクリエイション www.kodomosize.net/</a> の「[著作権フリー効果音] 和風掛け声 – 男性」を加工して使っています。</li>
-    <li>曲のピアノの音: Salamander Grand Piano V3 by Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/deed.ja">CC BY 3.0</a>) を加工して使っています。</li>
+    <li>曲のピアノの音: Salamander Grand Piano V3 by Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/deed.ja">CC BY 3.0</a>) を加工して使っています。ショパン 練習曲 作品10-4 と「幻想即興曲」は、これをもとにした <a href="https://www.ir.isas.jaxa.jp/~cyamauch/AccurateSalamander/">Accurate-Salamander Grand Piano</a> V6.2 by Chisato Yamauchi (<a href="https://creativecommons.org/licenses/by/3.0/deed.ja">CC BY 3.0</a>) を加工して使っています。</li>
     <li>曲の楽譜データ: 曲はどれもパブリックドメインです。次の楽譜データの音の高さと長さを使い、速さと強弱は開発者が付けて、音にしています。
       ショパン 練習曲 作品25-9「蝶々」 Knute Snortum (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a>)、
-      ショパン 練習曲 作品10-4 とリスト「ラ・カンパネラ」 <a href="https://github.com/fosfrancesco/asap-dataset">ASAP dataset</a>, Foscarin et al. (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a>)、
+      ショパン 練習曲 作品10-4 と「幻想即興曲」 <a href="https://github.com/pl-wnifc/humdrum-chopin-first-editions">First Editions of Fryderyk Chopin's Music</a>, © 2017-2021 The Fryderyk Chopin Institute (<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>、<a href="https://chopinscores.org">chopinscores.org</a>。初版の誤りと見られる音を直して使っています)、
       ベートーヴェン「月光」第3楽章 The Mutopia Project, Chris Sawer, Stewart Holmes (<a href="https://creativecommons.org/licenses/by-sa/2.5/deed.ja">CC BY-SA 2.5</a>)、
       ビゼー「ファランドール」 Varun Soontornniyomkij (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a>、<a href="https://imslp.org/wiki/Special:ReverseLookup/610992">IMSLP #610992</a>)、
-      チャイコフスキー「金平糖の精の踊り」(エシポフ編) James Brigham (<a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0 1.0</a>、PDMX)。</li>
+      チャイコフスキー「金平糖の精の踊り」(エシポフ編) James Brigham (<a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0 1.0</a>、PDMX)。
+      1.6.0 までの版の練習曲 作品10-4 とリスト「ラ・カンパネラ」は、<a href="https://github.com/fosfrancesco/asap-dataset">ASAP dataset</a>, Foscarin et al. (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a>) の楽譜データを使っていました。</li>
     <li>将棋の AI の評価関数: つようら王11 の評価関数 micro (Copyright (c) 2026 Yaneurao、<a href="https://opensource.org/license/mit">MIT License</a>) を使っています。</li>
     <li>評価関数を読み込むコード: tatara (Copyright (c) 2026 SH11235、<a href="https://opensource.org/license/mit">MIT License</a>。<a href="https://github.com/SH11235/tatara">github.com/SH11235/tatara</a>)・rsshogi-nnue-mini (Copyright (c) 2026 rsshogi contributors、<a href="https://opensource.org/license/mit">MIT License</a>。<a href="https://github.com/nyoki-mtl/rsshogi-nnue-mini">github.com/nyoki-mtl/rsshogi-nnue-mini</a>) の文書とソースを参考に書いています。</li>
   </ul>
