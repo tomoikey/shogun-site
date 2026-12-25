@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>尻金（しりきん）の詰将棋｜1手詰・3手詰8問をその場で解く | 将軍</title>
+<meta name="description" content="尻金は、玉の後ろに金を置いて詰ます形です。1手詰4問と3手詰4問を、盤の駒を動かして解けます。答えと、詰まない手の説明つき。無料、登録なし。">
+<link rel="canonical" href="https://tomoikey.github.io/shogun-site/tsume/shirikin.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="将軍 - インコと指す将棋">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="尻金（しりきん）の詰将棋｜1手詰・3手詰8問をその場で解く">
+<meta property="og:description" content="尻金は、玉の後ろに金を置いて詰ます形です。1手詰4問と3手詰4問を、盤の駒を動かして解けます。答えと、詰まない手の説明つき。無料、登録なし。">
+<meta property="og:url" content="https://tomoikey.github.io/shogun-site/tsume/shirikin.html">
+<meta property="og:image" content="https://tomoikey.github.io/shogun-site/tsume/img/shirikin.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6844085428">
+<link rel="stylesheet" href="../kifu/kifu.css">
+<link rel="stylesheet" href="tsume.css">
+<script src="../kifu/core.js" defer></script>
+<script src="rules.js" defer></script>
+<script src="play.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"将軍","item":"https://tomoikey.github.io/shogun-site/"},{"@type":"ListItem","position":2,"name":"詰将棋","item":"https://tomoikey.github.io/shogun-site/tsume/"},{"@type":"ListItem","position":3,"name":"尻金","item":"https://tomoikey.github.io/shogun-site/tsume/shirikin.html"}]},{"@type":"LearningResource","name":"尻金（しりきん）の詰将棋","description":"尻金は、玉の後ろに金を置いて詰ます形です。1手詰4問と3手詰4問を、盤の駒を動かして解けます。答えと、詰まない手の説明つき。無料、登録なし。","url":"https://tomoikey.github.io/shogun-site/tsume/shirikin.html","image":"https://tomoikey.github.io/shogun-site/tsume/img/shirikin.jpg","inLanguage":"ja","isAccessibleForFree":true,"learningResourceType":"詰将棋の問題","educationalLevel":"初心者・初級者","about":"詰将棋","publisher":{"@type":"Person","name":"将軍 - インコと指す将棋の開発者","url":"https://tomoikey.github.io/shogun-site/"}}]}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../">将軍</a>
+  <a class="brand-sub" href="./">詰将棋</a>
+</header>
+
+<main>
+  <div class="lead">
+    <h1>尻金（しりきん）の詰将棋</h1>
+    <p>玉の後ろに金を置いて詰ます形です。</p>
+  </div>
+
+  <section class="play" aria-label="詰将棋を解く">
+    <div class="status">
+      <h2 id="title" class="quiz-title">第1問　1手詰</h2>
+      <p id="message" class="message" role="status">1手で詰ませてください。動かす駒を選びます。</p>
+    </div>
+
+    <div class="stage">
+      <div class="board-wrap">
+        <div class="files" aria-hidden="true"><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+        <div class="board-row">
+          <div id="board" class="board" role="group" aria-label="盤。矢印キーでマスを移動、Enter で選びます"><button type="button" class="sq" tabindex="-1" aria-label="９一"></button><button type="button" class="sq" tabindex="-1" aria-label="８一"></button><button type="button" class="sq" tabindex="-1" aria-label="７一"></button><button type="button" class="sq" tabindex="-1" aria-label="６一"></button><button type="button" class="sq" tabindex="-1" aria-label="５一"></button><button type="button" class="sq" tabindex="-1" aria-label="４一"></button><button type="button" class="sq" tabindex="-1" aria-label="３一"></button><button type="button" class="sq" tabindex="-1" aria-label="２一"></button><button type="button" class="sq edge-r" tabindex="-1" aria-label="１一"></button><button type="button" class="sq" tabindex="-1" aria-label="９二"></button><button type="button" class="sq" tabindex="-1" aria-label="８二"></button><button type="button" class="sq" tabindex="-1" aria-label="７二"></button><button type="button" class="sq" tabindex="-1" aria-label="６二"></button><button type="button" class="sq" tabindex="-1" aria-label="５二"></button><button type="button" class="sq" tabindex="-1" aria-label="４二"></button><button type="button" class="sq" tabindex="-1" aria-label="３二"></button><button type="button" class="sq" tabindex="-1" aria-label="２二 あなたの金"><span class="pf p-KI" aria-hidden="true"></span></button><button type="button" class="sq edge-r" tabindex="-1" aria-label="１二"></button><button type="button" class="sq" tabindex="-1" aria-label="９三"></button><button type="button" class="sq" tabindex="-1" aria-label="８三"></button><button type="button" class="sq" tabindex="-1" aria-label="７三"></button><button type="button" class="sq" tabindex="-1" aria-label="６三"></button><button type="button" class="sq" tabindex="-1" aria-label="５三"></button><button type="button" class="sq" tabindex="-1" aria-label="４三"></button><button type="button" class="sq" tabindex="-1" aria-label="３三"></button><button type="button" class="sq" tabindex="-1" aria-label="２三 相手の歩"><span class="pf p-FU-g" aria-hidden="true"></span></button><button type="button" class="sq edge-r" tabindex="-1" aria-label="１三 相手の玉"><span class="pf p-OU-g" aria-hidden="true"></span></button><button type="button" class="sq" tabindex="-1" aria-label="９四"></button><button type="button" class="sq" tabindex="-1" aria-label="８四"></button><button type="button" class="sq" tabindex="-1" aria-label="７四"></button><button type="button" class="sq" tabindex="-1" aria-label="６四"></button><button type="button" class="sq" tabindex="-1" aria-label="５四"></button><button type="button" class="sq" tabindex="-1" aria-label="４四"></button><button type="button" class="sq" tabindex="-1" aria-label="３四"></button><button type="button" class="sq" tabindex="-1" aria-label="２四"></button><button type="button" class="sq edge-r" tabindex="-1" aria-label="１四"></button><button type="button" class="sq" tabindex="-1" aria-label="９五"></button><button type="button" class="sq" tabindex="-1" aria-label="８五"></button><button type="button" class="sq" tabindex="-1" aria-label="７五"></button><button type="button" class="sq" tabindex="-1" aria-label="６五"></button><button type="button" class="sq" tabindex="-1" aria-label="５五"></button><button type="button" class="sq" tabindex="-1" aria-label="４五"></button><button type="button" class="sq" tabindex="-1" aria-label="３五"></button><button type="button" class="sq" tabindex="-1" aria-label="２五"></button><button type="button" class="sq edge-r" tabindex="-1" aria-label="１五 あなたの銀"><span class="pf p-GI" aria-hidden="true"></span></button><button type="button" class="sq" tabindex="-1" aria-label="９六"></button><button type="button" class="sq" tabindex="-1" aria-label="８六"></button><button type="button" class="sq" tabindex="-1" aria-label="７六"></button><button type="button" class="sq" tabindex="-1" aria-label="６六"></button><button type="button" class="sq" tabindex="-1" aria-label="５六"></button><button type="button" class="sq" tabindex="-1" aria-label="４六"></button><button type="button" class="sq" tabindex="-1" aria-label="３六"></button><button type="button" class="sq" tabindex="-1" aria-label="２六"></button><button type="button" class="sq edge-r" tabindex="-1" aria-label="１六"></button><button type="button" class="sq" tabindex="-1" aria-label="９七"></button><button type="button" class="sq" tabindex="-1" aria-label="８七"></button><button type="button" class="sq" tabindex="-1" aria-label="７七"></button><button type="button" class="sq" tabindex="-1" aria-label="６七"></button><button type="button" class="sq" tabindex="-1" aria-label="５七"></button><button type="button" class="sq" tabindex="-1" aria-label="４七"></button><button type="button" class="sq" tabindex="-1" aria-label="３七"></button><button type="button" class="sq" tabindex="-1" aria-label="２七"></button><button type="button" class="sq edge-r" tabindex="-1" aria-label="１七"></button><button type="button" class="sq" tabindex="-1" aria-label="９八"></button><button type="button" class="sq" tabindex="-1" aria-label="８八"></button><button type="button" class="sq" tabindex="-1" aria-label="７八"></button><button type="button" class="sq" tabindex="-1" aria-label="６八"></button><button type="button" class="sq" tabindex="-1" aria-label="５八"></button><button type="button" class="sq" tabindex="-1" aria-label="４八"></button><button type="button" class="sq" tabindex="-1" aria-label="３八"></button><button type="button" class="sq" tabindex="-1" aria-label="２八"></button><button type="button" class="sq edge-r" tabindex="-1" aria-label="１八"></button><button type="button" class="sq edge-b" tabindex="-1" aria-label="９九"></button><button type="button" class="sq edge-b" tabindex="-1" aria-label="８九"></button><button type="button" class="sq edge-b" tabindex="-1" aria-label="７九"></button><button type="button" class="sq edge-b" tabindex="-1" aria-label="６九"></button><button type="button" class="sq edge-b" tabindex="-1" aria-label="５九"></button><button type="button" class="sq edge-b" tabindex="-1" aria-label="４九"></button><button type="button" class="sq edge-b" tabindex="-1" aria-label="３九"></button><button type="button" class="sq edge-b" tabindex="-1" aria-label="２九"></button><button type="button" class="sq edge-r edge-b" tabindex="-1" aria-label="１九"></button></div>
+          <div class="ranks" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>七</span><span>八</span><span>九</span></div>
+        </div>
+      </div>
+      <div class="band"><span class="label">持ち駒</span><div id="hand" class="hands" role="group" aria-label="あなたの持ち駒"><button type="button" class="hand" aria-label="持ち駒の金"><span class="pf p-KI" aria-hidden="true"></span></button></div></div>
+    </div>
+
+    <div class="side">
+      <div id="actions" class="actions">
+        <button type="button" id="next" class="btn main" hidden>次の問題</button>
+        <button type="button" id="reset" class="btn" hidden>もう一度</button>
+        <button type="button" id="hint" class="btn">ヒント</button>
+        <button type="button" id="answer" class="btn">答えを見る</button>
+      </div>
+      <div id="promotion" class="promotion" role="group" aria-label="成るかどうか" hidden>
+        <button type="button" id="promote" class="btn"></button>
+        <button type="button" id="stay" class="btn"></button>
+      </div>
+      <p id="note" class="note" hidden></p>
+      <ol id="numbers" class="numbers" aria-label="問題を選ぶ"><li><button type="button" aria-current="true">1</button></li><li><button type="button">2</button></li><li><button type="button">3</button></li><li><button type="button">4</button></li><li><button type="button">5</button></li><li><button type="button">6</button></li><li><button type="button">7</button></li><li><button type="button">8</button></li></ol>
+      <aside class="cta" aria-label="アプリの案内">
+        <p id="cta-done" class="cta-title" hidden>これで全部です。次は、対局の中でこの形を狙ってみませんか。</p>
+        <p class="cta-title">将軍 - インコと指す将棋</p>
+        <p>50段階の強さのインコと対局できる、iPhone・iPad のアプリです。詰将棋と棋譜解析も入っています。無料で、広告も会員登録もありません。</p>
+        <a class="btn" href="https://apps.apple.com/jp/app/id6844085428?pt=128177240&amp;ct=site_tsume&amp;mt=8">App Store で見る</a>
+      </aside>
+      <noscript><p>盤を動かすには JavaScript を使います。問題と答えは、下の一覧でも読めます。</p></noscript>
+    </div>
+  </section>
+
+  <article class="text">
+    <h2>尻金とは</h2>
+    <p>尻金は、玉の後ろ、奥の側のマスに金を置く詰まし方です。玉を前から追っていると見落としやすい形です。</p>
+    <p>金は斜め後ろに利きません。そのため、玉の横と手前のマスは金では押さえられません。ほかの駒や、相手自身の駒がそこをふさいでいる時に決まります。</p>
+    <figure><img src="img/shirikin.jpg" width="1200" height="630" loading="lazy" alt="尻金で詰んだ局面の図"><figcaption>第1問が詰んだところ</figcaption></figure>
+    <h3>見つけ方</h3>
+    <ul>
+      <li>玉の横と手前がふさがっていたら、後ろに置く手を考えます。</li>
+      <li>相手の駒は、玉の逃げ道をふさぐ壁にもなります。</li>
+    </ul>
+
+    <h2>問題の一覧と答え</h2>
+    <p>1手詰4問と3手詰4問です。問題はすべて自作です。解が1通りで、ほかの手では詰まないことを、プログラムで全部の手を調べて確かめています。</p>
+    <ol class="answers">
+      <li id="a1">
+        <h3>第1問　1手詰</h3>
+        <p>相手: ２三歩、１三玉。あなた: ２二金、１五銀。持ち駒: 金。</p>
+        <details><summary>答えと説明</summary>
+          <p><b>▲１二金打</b></p>
+          <p>玉の逃げ道は、２二を打った金、２四、１四を銀が押さえています。２三は、相手自身の駒がふさいでいます。打った金は、２二の金が支えているので玉では取れません。</p>
+          <p>詰まない手の例: ▲１二金は、△同玉と取られて詰みません。</p>
+        </details>
+      </li>
+      <li id="a2">
+        <h3>第2問　1手詰</h3>
+        <p>相手: ２三香車、１三玉。あなた: １一と金、２五成銀。持ち駒: 金。</p>
+        <details><summary>答えと説明</summary>
+          <p><b>▲１二金</b></p>
+          <p>玉の逃げ道は、２二を打った金、２四、１四を成銀が押さえています。２三は、相手自身の駒がふさいでいます。打った金は、と金が支えているので玉では取れません。</p>
+          <p>詰まない手の例: ▲２四金は、△同香と取られて詰みません。</p>
+        </details>
+      </li>
+      <li id="a3">
+        <h3>第3問　1手詰</h3>
+        <p>相手: ３四金、１四玉。あなた: ３五馬、１六歩。持ち駒: 金。</p>
+        <details><summary>答えと説明</summary>
+          <p><b>▲１三金</b></p>
+          <p>玉の逃げ道は、２三を打った金、２四、２五を馬、１五を歩が押さえています。打った金は、馬が支えているので玉では取れません。</p>
+          <p>詰まない手の例: ▲２四金は、△同金と取られて詰みません。</p>
+        </details>
+      </li>
+      <li id="a4">
+        <h3>第4問　1手詰</h3>
+        <p>相手: ２三歩、１三玉。あなた: ２二飛車、１五と金。持ち駒: 金。</p>
+        <details><summary>答えと説明</summary>
+          <p><b>▲１二金</b></p>
+          <p>玉の逃げ道は、２二を打った金、２四、１四をと金が押さえています。２三は、相手自身の駒がふさいでいます。打った金は、飛車が支えているので玉では取れません。</p>
+          <p>詰まない手の例: ▲２四金は、△同歩と取られて詰みません。</p>
+        </details>
+      </li>
+      <li id="a5">
+        <h3>第5問　3手詰</h3>
+        <p>相手: １一玉、２三金。あなた: ３一と金、１四と金。持ち駒: 金2。</p>
+        <details><summary>答えと説明</summary>
+          <p><b>▲２一金 △１二玉 ▲１一金打</b></p>
+          <p>玉の逃げ道は、２一を打った金、２二を２一の金、１三を１四のと金が押さえています。２三は、相手自身の駒がふさいでいます。打った金は、２一の金が支えているので玉では取れません。</p>
+          <p>詰まない手の例: ▲２二金は、△同玉と取られて詰みません。</p>
+        </details>
+      </li>
+      <li id="a6">
+        <h3>第6問　3手詰</h3>
+        <p>相手: １一玉、２二歩、２三金、１三金。あなた: ３二馬。持ち駒: 金2。</p>
+        <details><summary>答えと説明</summary>
+          <p><b>▲２一金 △１二玉 ▲１一金打</b></p>
+          <p>玉の逃げ道は、２一を打った金が押さえています。２二、２三、１三は、相手自身の駒がふさいでいます。打った金は、２一の金が支えているので玉では取れません。</p>
+          <p>詰まない手の例: ▲１二金は、△同玉と取られて詰みません。</p>
+        </details>
+      </li>
+      <li id="a7">
+        <h3>第7問　3手詰</h3>
+        <p>相手: １二金、１三玉、１四歩。あなた: ４二金、３二銀、１六桂馬。持ち駒: 金、桂。</p>
+        <details><summary>答えと説明</summary>
+          <p><b>▲２五桂 △２二玉 ▲２一金</b></p>
+          <p>玉の逃げ道は、３一、１一を打った金、３二を４二の金、３三、１三を２五の桂馬、２三を銀が押さえています。１二は、相手自身の駒がふさいでいます。打った金は、銀が支えているので玉では取れません。</p>
+          <p>詰まない手の例: ▲２三銀成は、△同金と取られて詰みません。</p>
+        </details>
+      </li>
+      <li id="a8">
+        <h3>第8問　3手詰</h3>
+        <p>相手: ２一玉、１二金、１三銀。あなた: ３九香車。持ち駒: 金、銀。</p>
+        <details><summary>答えと説明</summary>
+          <p><b>▲３二銀 △２二玉 ▲２一金</b></p>
+          <p>玉の逃げ道は、３一、１一を打った金、３二、３三を香車、２三を銀が押さえています。１二、１三は、相手自身の駒がふさいでいます。打った金は、銀が支えているので玉では取れません。</p>
+          <p>相手のほかの受け: △１一玉なら、▲２一金で詰みます。</p>
+          <p>詰まない手の例: ▲２二銀は、△同玉と取られて詰みません。</p>
+        </details>
+      </li>
+    </ol>
+
+    <h2>ほかの詰みの形</h2>
+    <ul class="shapes">
+      <li><a href="atamakin.html"><span class="pf p-KI" aria-hidden="true"></span><span><b>頭金（あたまきん）</b><span>玉の頭に金を置く、詰みの基本</span></span></a></li>
+      <li><a href="haragin.html"><span class="pf p-KI" aria-hidden="true"></span><span><b>腹金（はらきん）</b><span>玉の横に金を置いて、端で仕留める</span></span></a></li>
+      <li><a href="tsurushikei.html"><span class="pf p-KE" aria-hidden="true"></span><span><b>吊るし桂（つるしけい）</b><span>桂馬が飛びこえて決める、受けのない王手</span></span></a></li>
+      <li><a href="ikkenryu.html"><span class="pf p-RY" aria-hidden="true"></span><span><b>一間龍（いっけんりゅう）</b><span>龍の利きで、間の駒を動けなくする</span></span></a></li>
+      <li><a href="sutegoma.html"><span class="pf p-HI" aria-hidden="true"></span><span><b>捨て駒の3手詰</b><span>わざと取らせて詰ます。3手詰10問</span></span></a></li>
+    </ul>
+    <p><a href="./">詰将棋の入口へ戻る</a></p>
+  </article>
+</main>
+
+<footer class="foot">
+  <p>解いた印は、このブラウザの中だけに残ります。サーバーには送られません。</p>
+  <details>
+    <summary>素材の出典</summary>
+    <p>駒の字: Lishogi の駒セット「2Kanji_3D」(元の絵 Hari Seldon、手直し orangain・Little-Mage、<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a>)。字を抜き出し、太さ・大きさ・色を変えて、木地に彫り直して使っています。駒の絵も CC BY-SA 3.0 です。元のデータ: <a href="https://github.com/WandererXII/lishogi">github.com/WandererXII/lishogi</a></p>
+  </details>
+  <p><a href="../">将軍</a>・<a href="../support.html">サポート</a>・<a href="../privacy.html">プライバシーポリシー</a></p>
+</footer>
+<script type="application/json" id="problems">[{"id":"shirikin-1","sfen":"9/7G1/7pk/9/8S/9/9/9/9 b G2r2b2g3s4n4l17p 1","moves":["G*1b"],"answer":"▲１二金打","why":"玉の逃げ道は、２二を打った金、２四、１四を銀が押さえています。２三は、相手自身の駒がふさいでいます。打った金は、２二の金が支えているので玉では取れません。"},{"id":"shirikin-2","sfen":"8+P/9/7lk/9/7+S1/9/9/9/9 b G2r2b3g3s4n3l17p 1","moves":["G*1b"],"answer":"▲１二金","why":"玉の逃げ道は、２二を打った金、２四、１四を成銀が押さえています。２三は、相手自身の駒がふさいでいます。打った金は、と金が支えているので玉では取れません。"},{"id":"shirikin-3","sfen":"9/9/9/6g1k/6+B2/8P/9/9/9 b G2rb2g4s4n4l17p 1","moves":["G*1c"],"answer":"▲１三金","why":"玉の逃げ道は、２三を打った金、２四、２五を馬、１五を歩が押さえています。打った金は、馬が支えているので玉では取れません。"},{"id":"shirikin-4","sfen":"9/7R1/7pk/9/8+P/9/9/9/9 b Gr2b3g4s4n4l16p 1","moves":["G*1b"],"answer":"▲１二金","why":"玉の逃げ道は、２二を打った金、２四、１四をと金が押さえています。２三は、相手自身の駒がふさいでいます。打った金は、飛車が支えているので玉では取れません。"},{"id":"shirikin-5","sfen":"6+P1k/9/7g1/8+P/9/9/9/9/9 b 2G2r2bg4s4n4l16p 1","moves":["G*2a","1a1b","G*1a"],"answer":"▲２一金 △１二玉 ▲１一金打","why":"玉の逃げ道は、２一を打った金、２二を２一の金、１三を１四のと金が押さえています。２三は、相手自身の駒がふさいでいます。打った金は、２一の金が支えているので玉では取れません。"},{"id":"shirikin-6","sfen":"8k/6+Bp1/7gg/9/9/9/9/9/9 b 2G2rb4s4n4l17p 1","moves":["G*2a","1a1b","G*1a"],"answer":"▲２一金 △１二玉 ▲１一金打","why":"玉の逃げ道は、２一を打った金が押さえています。２二、２三、１三は、相手自身の駒がふさいでいます。打った金は、２一の金が支えているので玉では取れません。"},{"id":"shirikin-7","sfen":"9/5GS1g/8k/8p/9/8N/9/9/9 b GN2r2bg3s2n4l17p 1","moves":["N*2e","1c2b","G*2a"],"answer":"▲２五桂 △２二玉 ▲２一金","why":"玉の逃げ道は、３一、１一を打った金、３二を４二の金、３三、１三を２五の桂馬、２三を銀が押さえています。１二は、相手自身の駒がふさいでいます。打った金は、銀が支えているので玉では取れません。"},{"id":"shirikin-8","sfen":"7k1/8g/8s/9/9/9/9/9/6L2 b GS2r2b2g2s4n3l18p 1","moves":["S*3b","2a2b","G*2a"],"answer":"▲３二銀 △２二玉 ▲２一金","why":"玉の逃げ道は、３一、１一を打った金、３二、３三を香車、２三を銀が押さえています。１二、１三は、相手自身の駒がふさいでいます。打った金は、銀が支えているので玉では取れません。"}]</script>
+</body>
+</html>
