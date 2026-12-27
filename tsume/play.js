@@ -47,18 +47,6 @@
     }
   }
 
-  /** 問題を開いた時の案内 */
-  function guide(count) {
-    if (count === 1) return '1手で詰ませてください。動かす駒を選びます。'
-    if (count === 3) return '3手で詰ませてください。あなた、相手、あなたの順に指します。'
-    return count + '手で詰ませてください。あなたと相手が、交互に指します。'
-  }
-
-  /** 番号の一覧。1問だけの頁 (x/) にはない */
-  function numberButtons() {
-    return el.numbers ? el.numbers.querySelectorAll('button') : []
-  }
-
   function open(index, isUserAction) {
     var problem = problems[index]
     turnId += 1
@@ -67,7 +55,9 @@
       position: rules.fillDefenderHand(core.parseSfen(problem.sfen)),
     }
     state.position.last = null
-    say(guide(problem.moves.length))
+    say(problem.moves.length === 1
+      ? '1手で詰ませてください。動かす駒を選びます。'
+      : '3手で詰ませてください。あなた、相手、あなたの順に指します。')
     render()
     if (isUserAction) history.replaceState(null, '', '#q' + (index + 1))
   }
@@ -113,14 +103,14 @@
     })
     renderHand()
     var solved = loadSolved()
-    Array.prototype.forEach.call(numberButtons(), function (button, index) {
+    Array.prototype.forEach.call(el.numbers.querySelectorAll('button'), function (button, index) {
       var isSolved = solved.indexOf(problems[index].id) >= 0
       if (index === state.index) button.setAttribute('aria-current', 'true')
       else button.removeAttribute('aria-current')
       button.classList.toggle('solved', isSolved)
       button.setAttribute('aria-label', '第' + (index + 1) + '問' + (isSolved ? '、解いた' : ''))
     })
-    el.title.textContent = (state.problem.title || '第' + (state.index + 1) + '問') + '　' + state.problem.moves.length + '手詰'
+    el.title.textContent = '第' + (state.index + 1) + '問　' + state.problem.moves.length + '手詰'
     var isPromoting = state.phase === 'promotion'
     var isOver = state.phase === 'solved' || state.phase === 'shown'
     el.promotion.hidden = !isPromoting
@@ -130,8 +120,7 @@
     el.reset.classList.toggle('main', state.phase === 'missed')
     el.next.hidden = !isOver
     var isLast = state.index === problems.length - 1
-    // x/ の頁では、次の問題は別の頁へのリンクで、行き先は x/x.js が入れる
-    if (!el.next.href) el.next.textContent = isLast ? '第1問へ戻る' : '次の問題'
+    el.next.textContent = isLast ? '第1問へ戻る' : '次の問題'
     el['cta-done'].hidden = !(isOver && isLast)
     el.board.classList.toggle('waiting', state.phase !== 'play')
   }
@@ -223,17 +212,6 @@
     setTimeout(function () { if (id === turnId) action() }, REPLY_DELAY)
   }
 
-  /**
-   * 外れの王手への受けを、頁に書いた表 (problem.replies) から引く。長い問題は、その場で探すと待たせる。
-   * '' は、問題の手数では詰まないが、もっと長い手数でも詰まないとは言えない手。表のない頁では undefined
-   */
-  function listedReply(move) {
-    var table = state.problem.replies
-    if (!table) return undefined
-    var row = table[state.ply / 2]
-    return row[Object.keys(row).filter(function (usi) { return rules.sameMove(rules.parseMove(state.position, usi), move) })[0]]
-  }
-
   function play(move) {
     var verdict = rules.judge(state.position, move)
     if (verdict !== 'ok') {
@@ -246,16 +224,9 @@
     }
     var moves = state.problem.moves
     var isBookMove = rules.sameMove(rules.parseMove(state.position, moves[state.ply]), move)
-    var listed = isBookMove ? moves[state.ply + 1] : listedReply(move)
     var name = advance(move)
     if (rules.isMate(state.position)) {
       finish(name)
-      return
-    }
-    if (listed === '') {
-      state.phase = 'missed'
-      say(name + 'では、' + moves.length + '手で詰みません。', '', 'missed')
-      render()
       return
     }
     state.phase = 'waiting'
@@ -263,12 +234,12 @@
     render()
     var left = moves.length - state.ply
     later(function () {
-      var reply = listed ? rules.parseMove(state.position, listed) : rules.refute(state.position, left - 1)
+      var reply = isBookMove && left > 0 ? rules.parseMove(state.position, moves[state.ply]) : rules.refute(state.position, left - 1)
       var word = rules.escapeWord(state.position, reply, move.to)
       var replyName = advance(reply)
-      if (isBookMove) {
+      if (isBookMove && left > 0) {
         state.phase = 'play'
-        say('いい手です。相手は' + replyName + '。' + (left === 2 ? '次の手で詰みます。' : 'あと' + (left - 1) + '手で詰みます。'))
+        say('いい手です。相手は' + replyName + '。次の手で詰みます。')
       } else {
         state.phase = 'missed'
         say(name + 'は、' + replyName + word + '詰みません。', '', 'missed')
@@ -374,13 +345,13 @@
       state.focus = to
       el.board.children[to].focus()
     })
-    Array.prototype.forEach.call(numberButtons(), function (button, index) {
+    Array.prototype.forEach.call(el.numbers.querySelectorAll('button'), function (button, index) {
       button.addEventListener('click', function () { open(index, true) })
     })
     el.reset.addEventListener('click', function () { open(state.index) })
     el.hint.addEventListener('click', showHint)
     el.answer.addEventListener('click', showAnswer)
-    if (!el.next.href) el.next.addEventListener('click', function () { open((state.index + 1) % problems.length, true) })
+    el.next.addEventListener('click', function () { open((state.index + 1) % problems.length, true) })
     el.promote.addEventListener('click', function () { choosePromotion(true) })
     el.stay.addEventListener('click', function () { choosePromotion(false) })
     window.addEventListener('hashchange', openFromHash)
